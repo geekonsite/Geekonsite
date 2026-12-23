@@ -3,7 +3,7 @@
     "services": "Services",
     "seniors": "Aînés",
     "faq": "FAQ",
-    "reviews": "Avis",
+    "guarantees": "Garanties",
     "contact": "Contact"
   },
   "hero": {
@@ -160,26 +160,37 @@
       }
     ]
   },
-  "testimonials": {
-    "title": "Ce que nos clients disent",
-    "subtitle": "Ne prenez pas simplement notre parole - écoutez certains de nos clients satisfaits",
+  "guarantees": {
+    "title": "Nos garanties pour vous",
+    "subtitle": "Des engagements clairs sur chaque intervention, appuyés par près de deux décennies au service de Montréal",
     "items": [
       {
-        "name": "Sarah Johnson",
-        "business": "Johnson & Associates",
-        "text": "GeekOnSite Solutions a sauvé notre entreprise quand notre serveur a planté. Leur réponse rapide et leur service professionnel nous ont remis en ligne en heures, pas en jours."
+        "title": "Garantie de réparation 90 jours",
+        "description": "Si le problème que nous avons réparé revient dans les 90 jours, nous le réparons à nouveau sans frais. Sans conditions, sans exceptions."
       },
       {
-        "name": "Mike Rodriguez",
-        "business": "Utilisateur à domicile",
-        "text": "J'utilise leur plan Basic Care depuis 6 mois. Mon ordinateur fonctionne comme neuf, et leur équipe de support est incroyablement utile et patiente."
+        "title": "Garantie de satisfaction 100 %",
+        "description": "Si vous n'êtes pas satisfait de notre service, nous corrigerons la situation. Votre satisfaction est notre priorité à chaque visite."
       },
       {
-        "name": "Lisa Chen",
-        "business": "Studio créatif",
-        "text": "Le plan Advance Care est parfait pour notre studio de conception. L'entretien régulier maintient nos postes de travail en bon fonctionnement, et leur temps de réponse est excellent."
+        "title": "Techniciens certifiés",
+        "description": "Chaque technicien de notre équipe est un professionnel certifié comptant plus de 15 ans d'expérience pratique en réparation et en informatique."
+      },
+      {
+        "title": "Tarification claire et transparente",
+        "description": "Vous recevez un devis détaillé avant le début des travaux. Aucun frais caché, aucune surprise — jamais."
+      },
+      {
+        "title": "Temps de réponse rapides",
+        "description": "Le service le jour même est disponible pour la plupart des problèmes, et nous répondons à chaque demande dans les 2 heures."
+      },
+      {
+        "title": "Données traitées avec soin",
+        "description": "Vos données personnelles et professionnelles restent confidentielles pendant toute la réparation. Nous traitons votre appareil comme s'il s'agissait du nôtre."
       }
-    ]
+    ],
+    "badgeLabel": "Notre promesse :",
+    "badgeText": "Si nous ne pouvons pas le réparer, vous ne payez pas la réparation."
   },
   "contact": {
     "title": "Prenez contact",

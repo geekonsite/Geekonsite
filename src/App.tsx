@@ -22,9 +22,11 @@ import {
   GraduationCap,
   FileText,
   Heart,
+  BadgeCheck,
+  FileCheck,
+  Timer,
 } from 'lucide-react';
 import { FAQSection } from './components/FAQSection';
-import { Carousel3D } from './components/Carousel3D';
 import { FlipCard } from './components/FlipCard';
 import { MagneticButton } from './components/MagneticButton';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -104,25 +106,13 @@ const getAdvantages = (t: any) => [
   },
 ];
 
-const getTestimonials = (t: any) => [
-  {
-    name: t('testimonials.items.0.name'),
-    business: t('testimonials.items.0.business'),
-    rating: 5,
-    text: t('testimonials.items.0.text'),
-  },
-  {
-    name: t('testimonials.items.1.name'),
-    business: t('testimonials.items.1.business'),
-    rating: 5,
-    text: t('testimonials.items.1.text'),
-  },
-  {
-    name: t('testimonials.items.2.name'),
-    business: t('testimonials.items.2.business'),
-    rating: 5,
-    text: t('testimonials.items.2.text'),
-  },
+const getGuaranteeIcons = [
+  ShieldCheck,
+  Award,
+  BadgeCheck,
+  FileCheck,
+  Timer,
+  Lock,
 ];
 
 const getFAQs = (t: any) =>
@@ -252,8 +242,11 @@ function App() {
 
   const services = getServices(t);
   const advantages = getAdvantages(t);
-  const testimonials = getTestimonials(t);
   const faqs = getFAQs(t);
+  const guarantees = t('guarantees.items', { returnObjects: true }) as Array<{
+    title: string;
+    description: string;
+  }>;
 
   return (
     <div className="min-h-screen bg-white" ref={revealRef}>
@@ -277,13 +270,13 @@ function App() {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex space-x-8 items-center">
-              {['services', 'seniors', 'faq', 'testimonials', 'contact'].map((section) => (
+              {['services', 'seniors', 'faq', 'guarantees', 'contact'].map((section) => (
                 <button
                   key={section}
                   onClick={() => scrollToSection(section)}
                   className="text-gray-600 hover:text-blue-600 transition-colors duration-200 font-medium"
                 >
-                  {t(`nav.${section === 'testimonials' ? 'reviews' : section}`)}
+                  {t(`nav.${section === 'guarantees' ? 'guarantees' : section}`)}
                 </button>
               ))}
               <button
@@ -310,13 +303,13 @@ function App() {
           {mobileMenuOpen && (
             <div className="md:hidden border-t border-gray-200 py-4">
               <nav className="flex flex-col space-y-4">
-                {['services', 'seniors', 'faq', 'testimonials', 'contact'].map((section) => (
+                {['services', 'seniors', 'faq', 'guarantees', 'contact'].map((section) => (
                   <button
                     key={section}
                     onClick={() => scrollToSection(section)}
                     className="text-left text-gray-600 hover:text-blue-600 transition-colors duration-200"
                   >
-                    {t(`nav.${section === 'testimonials' ? 'reviews' : section}`)}
+                    {t(`nav.${section === 'guarantees' ? 'guarantees' : section}`)}
                   </button>
                 ))}
                 <button
@@ -612,19 +605,49 @@ function App() {
         </div>
       </section>
 
-      {/* Testimonials Section with 3D Carousel */}
-      <section id="testimonials" className="py-20 bg-gray-900">
+      {/* Guarantees & Certifications Section */}
+      <section id="guarantees" className="py-20 bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 reveal fade-up">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              {t('testimonials.title')}
+              {t('guarantees.title')}
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              {t('testimonials.subtitle')}
+              {t('guarantees.subtitle')}
             </p>
           </div>
 
-          <Carousel3D items={testimonials} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-stagger">
+            {guarantees.map((guarantee, index) => {
+              const Icon = getGuaranteeIcons[index] ?? ShieldCheck;
+              return (
+                <div
+                  key={index}
+                  className="group relative overflow-hidden bg-gray-800/60 border border-gray-700 rounded-xl p-6 transition-all duration-300 hover:border-blue-500/50 hover:-translate-y-1"
+                >
+                  <div className="flex items-center justify-center w-16 h-16 bg-blue-500/10 text-blue-400 rounded-xl mb-4 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                    <Icon className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-3">
+                    {guarantee.title}
+                  </h3>
+                  <p className="text-gray-400 leading-relaxed">
+                    {guarantee.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 text-center reveal fade-up">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl px-8 py-6 shadow-depth">
+              <BadgeCheck className="h-8 w-8 text-blue-200 flex-shrink-0" />
+              <div>
+                <p className="text-blue-200 text-sm font-medium">{t('guarantees.badgeLabel')}</p>
+                <p className="text-white text-lg font-semibold">{t('guarantees.badgeText')}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
