@@ -19,15 +19,9 @@ import {
   Lock,
   Globe,
   ArrowUp,
-  Clock as ClockIcon,
-  Mail,
   GraduationCap,
   FileText,
   Heart,
-  Send,
-  Loader2,
-  CheckCircle,
-  AlertCircle,
 } from 'lucide-react';
 import { FAQSection } from './components/FAQSection';
 import { Carousel3D } from './components/Carousel3D';
@@ -35,6 +29,8 @@ import { FlipCard } from './components/FlipCard';
 import { MagneticButton } from './components/MagneticButton';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useParallax } from './hooks/useParallax';
+import { ContactForm } from './components/ContactForm';
+import { trackEvent } from './lib/analytics';
 
 const getServices = (t: any) => [
   {
@@ -226,8 +222,6 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
-  const [contactStatus, setContactStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const { t, i18n } = useTranslation();
   const revealRef = useScrollReveal(0.12);
   const { containerRef: heroRef, parallax } = useParallax(1.5);
@@ -244,31 +238,6 @@ function App() {
     const newLang = i18n.language === 'en' ? 'fr' : 'en';
     i18n.changeLanguage(newLang);
     localStorage.setItem('language', newLang);
-  };
-
-  const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setContactStatus('submitting');
-    try {
-      const response = await fetch('https://splitforms.com/api/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: '44d8e329e3c1433ab038fccc937899d0',
-          name: contactForm.name,
-          email: contactForm.email,
-          message: contactForm.message,
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || 'Submission failed');
-      setContactStatus('success');
-      setContactForm({ name: '', email: '', message: '' });
-      setTimeout(() => setContactStatus('idle'), 5000);
-    } catch {
-      setContactStatus('error');
-      setTimeout(() => setContactStatus('idle'), 5000);
-    }
   };
 
   const handleScroll = useCallback(() => {
@@ -300,6 +269,8 @@ function App() {
               <img
                 src="/Geekonsite1.jpg"
                 alt="GeekOnSite Solutions"
+                width={192}
+                height={48}
                 className="h-12 w-auto"
               />
             </div>
@@ -427,6 +398,7 @@ function App() {
               <MagneticButton
                 href="mailto:info@geekonsite.ca"
                 className="bg-blue-600 text-white px-10 py-5 rounded-xl font-semibold text-lg shadow-lg"
+                onClick={() => trackEvent('cta_click', { cta: 'hero_free_quote' })}
               >
                 {t('hero.cta')}
               </MagneticButton>
@@ -685,88 +657,7 @@ function App() {
                   </p>
                 </div>
 
-                <form onSubmit={handleContactSubmit} className="space-y-4">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 mb-1">
-                        {t('contact.form.name', 'Your Name')}
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                        placeholder={t('contact.form.namePlaceholder', 'John Doe')}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 text-gray-900 placeholder-gray-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 mb-1">
-                        {t('contact.form.email', 'Your Email')}
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        value={contactForm.email}
-                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                        placeholder={t('contact.form.emailPlaceholder', 'john@example.com')}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 text-gray-900 placeholder-gray-400"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-1">
-                        {t('contact.form.message', 'Message')}
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        required
-                        rows={4}
-                        value={contactForm.message}
-                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                        placeholder={t('contact.form.messagePlaceholder', 'Tell us how we can help you...')}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all duration-200 text-gray-900 placeholder-gray-400 resize-none"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={contactStatus === 'submitting'}
-                      className="w-full inline-flex items-center justify-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:bg-blue-700 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {contactStatus === 'submitting' ? (
-                        <>
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          {t('contact.form.submitting', 'Sending...')}
-                        </>
-                      ) : (
-                        <>
-                          <Send className="h-5 w-5" />
-                          {t('contact.form.submit', 'Send Message')}
-                        </>
-                      )}
-                    </button>
-
-                    {contactStatus === 'success' && (
-                      <div className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3 animate-fade-in">
-                        <CheckCircle className="h-5 w-5 flex-shrink-0" />
-                        <span className="text-sm font-medium">
-                          {t('contact.form.success', 'Thank you! Your message has been sent. We\'ll get back to you shortly.')}
-                        </span>
-                      </div>
-                    )}
-
-                    {contactStatus === 'error' && (
-                      <div className="flex items-center gap-2 text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 animate-fade-in">
-                        <AlertCircle className="h-5 w-5 flex-shrink-0" />
-                        <span className="text-sm font-medium">
-                          {t('contact.form.error', 'Something went wrong. Please try again or email us directly.')}
-                        </span>
-                      </div>
-                    )}
-                  </form>
+                <ContactForm />
                 </div>
             </div>
           </div>
@@ -782,6 +673,9 @@ function App() {
                 <img
                   src="/Geekonsite1.jpg"
                   alt="GeekOnSite Solutions"
+                  width={192}
+                  height={48}
+                  loading="lazy"
                   className="h-12 w-auto"
                 />
               </div>
@@ -790,6 +684,14 @@ function App() {
               </p>
               <div className="text-sm text-gray-500">
                 {t('footer.copyright')}
+              </div>
+              <div className="mt-3 flex items-center gap-4 text-sm">
+                <a href="/privacy" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  {t('footer.privacy', 'Privacy Policy')}
+                </a>
+                <a href="/terms" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  {t('footer.terms', 'Terms of Service')}
+                </a>
               </div>
               <div className="mt-6">
                 <div
@@ -804,7 +706,7 @@ function App() {
                 {t('footer.services')}
               </h4>
               <ul className="space-y-2 text-gray-400">
-                {t('footer.serviceLinks', { returnObjects: true }).map(
+                {(t('footer.serviceLinks', { returnObjects: true }) as string[]).map(
                   (link: string, idx: number) => (
                     <li key={idx}>{link}</li>
                   )
@@ -817,7 +719,7 @@ function App() {
               </h4>
               <ul className="space-y-2 text-gray-400 text-sm">
                 <li>info@geekonsite.ca</li>
-                {t('footer.contactItems', { returnObjects: true }).map(
+                {(t('footer.contactItems', { returnObjects: true }) as string[]).map(
                   (item: string, idx: number) => (
                     <li key={idx}>{item}</li>
                   )
