@@ -216,6 +216,97 @@
       "error": "Something went wrong. Please try again or email us directly."
     }
   },
+  "legal": {
+    "backHome": "Back to Home",
+    "lastUpdated": "Last updated"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "backHome": "Back to Homepage"
+  },
+  "cookie": {
+    "bannerTitle": "Cookie consent",
+    "message": "We use essential cookies to run this site and optional analytics cookies to improve it. You choose whether analytics are enabled.",
+    "learnMore": "Privacy policy",
+    "decline": "Decline",
+    "accept": "Accept",
+    "dismiss": "Dismiss"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How GeekOnSite Solutions collects, uses, and protects your personal information, in compliance with Quebec's Law 25.",
+    "updated": "December 23, 2026",
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "GeekOnSite Solutions (\"we\", \"us\") respects your privacy. This policy explains what personal information we collect through this website, why we collect it, and the choices you have. It is written to comply with Quebec's Law 25 and other applicable privacy laws."
+      },
+      {
+        "heading": "Information We Collect",
+        "body": "Contact form: when you send us a message, we collect your name, email address, and the contents of your message so we can respond.\nAnalytics: with your consent, we collect anonymous usage statistics (pages visited, approximate region, device type) to improve the site.\nCookies: a small preference cookie stores your language and cookie consent choices on your device."
+      },
+      {
+        "heading": "How We Use Your Information",
+        "body": "We use the information you provide to respond to your inquiries, prepare quotes, and provide the services you request. We never sell your personal information to third parties. Analytics data, if consented to, is used only in aggregate to improve the website."
+      },
+      {
+        "heading": "Consent and Withdrawal (Law 25)",
+        "body": "Analytics cookies are only activated after you press \"Accept\" in the consent banner. You can change your choice at any time by clearing your browser storage for this site, which makes the banner reappear. You may also withdraw consent to further communications by emailing us at any time."
+      },
+      {
+        "heading": "Data Retention",
+        "body": "Contact form messages are kept for as long as needed to handle your request and for any follow-up, after which they are deleted. Anonymous analytics data is retained for up to 24 months."
+      },
+      {
+        "heading": "Your Rights",
+        "body": "You may request access to the personal information we hold about you, request a correction, or ask for its deletion by writing to info@geekonsite.ca. We will respond within 30 days."
+      },
+      {
+        "heading": "Contact",
+        "body": "For any question about this policy or the handling of your personal information, contact us at info@geekonsite.ca."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "description": "The terms and conditions that govern the services GeekOnSite Solutions provides to its customers.",
+    "updated": "December 23, 2026",
+    "sections": [
+      {
+        "heading": "Acceptance of Terms",
+        "body": "By using this website or engaging GeekOnSite Solutions for services, you agree to these terms. If you do not agree, please do not use the site or our services."
+      },
+      {
+        "heading": "Services",
+        "body": "GeekOnSite Solutions provides computer repair, maintenance, IT support, data recovery, and digital literacy training in the Greater Montreal area. All work begins with a diagnostic and a clear, upfront quote. No work is performed without your approval of the quoted price."
+      },
+      {
+        "heading": "Quotes and Payment",
+        "body": "Quotes are valid for 14 days unless otherwise stated. Payment is due upon completion of work unless a monthly maintenance plan or other arrangement is in place. Prices are in Canadian dollars and applicable taxes are added at checkout."
+      },
+      {
+        "heading": "Warranty",
+        "body": "Repairs carry a 90-day warranty covering the specific issue that was repaired. The warranty does not cover new issues, damage from misuse, or parts outside our supply. If a repaired issue recurs within 90 days, we will fix it at no additional charge."
+      },
+      {
+        "heading": "Data Responsibility",
+        "body": "While we take every precaution with your data, you are responsible for backing up your files before handing over a device whenever possible. We are not liable for data loss on devices where backup was possible but not performed, unless gross negligence on our part is established."
+      },
+      {
+        "heading": "Limitation of Liability",
+        "body": "To the maximum extent permitted by law, our total liability for any claim arising from our services is limited to the amount you paid for the service giving rise to the claim. We are not liable for indirect or consequential damages."
+      },
+      {
+        "heading": "Website Content",
+        "body": "Content on this website is provided for general information. All text, graphics, and branding on this site belong to GeekOnSite Solutions and may not be reproduced without permission."
+      },
+      {
+        "heading": "Contact",
+        "body": "Questions about these terms can be sent to info@geekonsite.ca."
+      }
+    ]
+  },
   "footer": {
     "description": "Professional computer repair and maintenance services you can trust. Keeping your technology running smoothly since 2008.",
     "copyright": "© 2026 GeekOnSite Solutions. All rights reserved.",

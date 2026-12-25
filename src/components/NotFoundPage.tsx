@@ -14,21 +14,16 @@ export const NotFoundPage: React.FC = () => {
         </div>
         <p className="text-blue-600 font-semibold mb-2">404</p>
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          {t('notFound.title', 'Page Not Found')}
+          {t('notFound.title')}
         </h1>
-        <p className="text-gray-600 mb-8">
-          {t(
-            'notFound.description',
-            "The page you're looking for doesn't exist or has been moved."
-          )}
-        </p>
+        <p className="text-gray-600 mb-8">{t('notFound.description')}</p>
         <MagneticButton
           href="/"
           className="bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg hover:bg-blue-700 transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <ArrowLeft className="h-5 w-5" />
-            {t('notFound.backHome', 'Back to Homepage')}
+            {t('notFound.backHome')}
           </span>
         </MagneticButton>
       </div>

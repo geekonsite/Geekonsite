@@ -216,6 +216,97 @@
       "error": "Une erreur s'est produite. Veuillez réessayer ou nous écrire directement."
     }
   },
+  "legal": {
+    "backHome": "Retour à l'accueil",
+    "lastUpdated": "Dernière mise à jour"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à la page d'accueil"
+  },
+  "cookie": {
+    "bannerTitle": "Consentement aux témoins",
+    "message": "Nous utilisons des témoins essentiels au fonctionnement du site et des témoins analytiques facultatifs pour l'améliorer. C'est vous qui décidez si les analyses sont activées.",
+    "learnMore": "Politique de confidentialité",
+    "decline": "Refuser",
+    "accept": "Accepter",
+    "dismiss": "Fermer"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Comment GeekOnSite Solutions recueille, utilise et protège vos renseignements personnels, conformément à la Loi 25 du Québec.",
+    "updated": "23 décembre 2026",
+    "sections": [
+      {
+        "heading": "Aperçu",
+        "body": "GeekOnSite Solutions (« nous ») respecte votre vie privée. Cette politique explique quels renseignements personnels nous recueillons par l'entremise de ce site Web, pourquoi nous les recueillons et les choix qui s'offrent à vous. Elle est rédigée conformément à la Loi 25 du Québec et aux autres lois applicables en matière de protection des renseignements personnels."
+      },
+      {
+        "heading": "Renseignements que nous recueillons",
+        "body": "Formulaire de contact : lorsque vous nous envoyez un message, nous recueillons votre nom, votre adresse courriel et le contenu de votre message afin de pouvoir vous répondre.\nAnalyses : avec votre consentement, nous recueillons des statistiques d'utilisation anonymes (pages visitées, région approximative, type d'appareil) pour améliorer le site.\nTémoins : un petit témoin de préférence enregistre vos choix de langue et de consentement sur votre appareil."
+      },
+      {
+        "heading": "Utilisation de vos renseignements",
+        "body": "Nous utilisons les renseignements que vous fournissez pour répondre à vos demandes, préparer des devis et fournir les services que vous demandez. Nous ne vendons jamais vos renseignements personnels à des tiers. Les données analytiques, si elles sont consenties, sont utilisées uniquement de façon agrégée pour améliorer le site Web."
+      },
+      {
+        "heading": "Consentement et retrait (Loi 25)",
+        "body": "Les témoins analytiques ne sont activés qu'après avoir cliqué sur « Accepter » dans la bannière de consentement. Vous pouvez modifier votre choix à tout moment en effaçant le stockage de votre navigateur pour ce site, ce qui fait réapparaître la bannière. Vous pouvez également retirer votre consentement à toute communication en nous écrivant par courriel."
+      },
+      {
+        "heading": "Conservation des données",
+        "body": "Les messages du formulaire de contact sont conservés aussi longtemps que nécessaire pour traiter votre demande et tout suivi, après quoi ils sont supprimés. Les données analytiques anonymes sont conservées pendant 24 mois au maximum."
+      },
+      {
+        "heading": "Vos droits",
+        "body": "Vous pouvez demander l'accès aux renseignements personnels que nous détenons à votre sujet, demander une rectification ou demander leur suppression en écrivant à info@geekonsite.ca. Nous répondrons dans les 30 jours."
+      },
+      {
+        "heading": "Contact",
+        "body": "Pour toute question concernant cette politique ou le traitement de vos renseignements personnels, contactez-nous à info@geekonsite.ca."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "description": "Les conditions générales régissant les services que GeekOnSite Solutions offre à sa clientèle.",
+    "updated": "23 décembre 2026",
+    "sections": [
+      {
+        "heading": "Acceptation des conditions",
+        "body": "En utilisant ce site Web ou en faisant appel à GeekOnSite Solutions, vous acceptez ces conditions. Si vous n'y consentez pas, veuillez ne pas utiliser le site ni nos services."
+      },
+      {
+        "heading": "Services",
+        "body": "GeekOnSite Solutions offre des services de réparation informatique, de maintenance, de soutien informatique, de récupération de données et de formation numérique dans la région du Grand Montréal. Tout travail commence par un diagnostic et un devis clair. Aucun travail n'est effectué sans votre approbation du prix proposé."
+      },
+      {
+        "heading": "Devis et paiement",
+        "body": "Les devis sont valides pendant 14 jours sauf indication contraire. Le paiement est exigible à la fin des travaux, sauf si un plan de maintenance mensuel ou toute autre entente est en place. Les prix sont en dollars canadiens et les taxes applicables sont ajoutées à la facturation."
+      },
+      {
+        "heading": "Garantie",
+        "body": "Les réparations sont couvertes par une garantie de 90 jours portant sur le problème spécifique qui a été réparé. La garantie ne couvre pas les nouveaux problèmes, les dommages causés par une mauvaise utilisation ni les pièces provenant de l'extérieur de notre fourniture. Si le problème réparé réapparaît dans les 90 jours, nous le réparons sans frais supplémentaires."
+      },
+      {
+        "heading": "Responsabilité des données",
+        "body": "Bien que nous prenions toutes les précautions avec vos données, il est de votre responsabilité de sauvegarder vos fichiers avant de remettre un appareil lorsque c'est possible. Nous ne sommes pas responsables de la perte de données sur les appareils où une sauvegarde était possible mais n'a pas été effectuée, sauf en cas de négligence grave de notre part."
+      },
+      {
+        "heading": "Limitation de responsabilité",
+        "body": "Dans la mesure maximale permise par la loi, notre responsabilité totale pour toute réclamation découlant de nos services est limitée au montant que vous avez payé pour le service concerné. Nous ne sommes pas responsables des dommages indirects ou consécutifs."
+      },
+      {
+        "heading": "Contenu du site Web",
+        "body": "Le contenu de ce site Web est fourni à titre informatif. Tous les textes, graphiques et marques de commerce de ce site appartiennent à GeekOnSite Solutions et ne peuvent être reproduits sans autorisation."
+      },
+      {
+        "heading": "Contact",
+        "body": "Toute question concernant ces conditions peut être envoyée à info@geekonsite.ca."
+      }
+    ]
+  },
   "footer": {
     "description": "Services professionnels de réparation et maintenance informatique sur lesquels vous pouvez compter. Garder votre technologie en bon fonctionnement depuis 2008.",
     "copyright": "© 2026 GeekOnSite Solutions. Tous droits réservés.",

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Cookie, X } from 'lucide-react';
+import { loadAnalytics } from '../lib/analytics';
 
 const CONSENT_KEY = 'cookie-consent';
 
@@ -22,6 +23,7 @@ export const CookieConsent: React.FC = () => {
     } catch {
       // ignore
     }
+    if (value === 'granted') loadAnalytics();
     setVisible(false);
   };
 
@@ -31,7 +33,7 @@ export const CookieConsent: React.FC = () => {
     <div
       role="dialog"
       aria-live="polite"
-      aria-label={t('cookie.bannerTitle', 'Cookie consent')}
+      aria-label={t('cookie.bannerTitle')}
       className="fixed bottom-0 inset-x-0 z-50 p-4 sm:p-6"
     >
       <div className="max-w-3xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-depth p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -40,11 +42,10 @@ export const CookieConsent: React.FC = () => {
         </div>
         <p className="text-sm text-gray-600 leading-relaxed flex-1">
           {t(
-            'cookie.message',
-            'We use essential cookies to run this site and optional analytics cookies to improve it. You choose whether analytics are enabled.'
+            'cookie.message'
           )}{' '}
           <a href="/privacy" className="text-blue-600 underline hover:text-blue-700">
-            {t('cookie.learnMore', 'Privacy policy')}
+            {t('cookie.learnMore')}
           </a>
         </p>
         <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -52,18 +53,18 @@ export const CookieConsent: React.FC = () => {
             onClick={() => save('denied')}
             className="flex-1 sm:flex-none px-5 py-2.5 min-h-[44px] rounded-xl border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-colors text-sm"
           >
-            {t('cookie.decline', 'Decline')}
+            {t('cookie.decline')}
           </button>
           <button
             onClick={() => save('granted')}
             className="flex-1 sm:flex-none px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors text-sm"
           >
-            {t('cookie.accept', 'Accept')}
+            {t('cookie.accept')}
           </button>
         </div>
         <button
           onClick={() => save('denied')}
-          aria-label={t('cookie.dismiss', 'Dismiss')}
+          aria-label={t('cookie.dismiss')}
           className="absolute top-3 right-3 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 sm:hidden"
         >
           <X className="h-4 w-4" />
